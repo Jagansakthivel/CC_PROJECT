@@ -135,6 +135,39 @@ class DataService {
       setLocal(STORAGE_KEYS.ACTIVITIES, this.activities);
     }
 
+    // Ensure all course modules have verified video URLs and posters
+    let coursesUpdated = false;
+    this.courses = this.courses.map((course) => {
+      const seedMatch = SEED_COURSES.find((s) => s.id === course.id);
+      let updatedModules = course.modules;
+      if (seedMatch) {
+        updatedModules = course.modules.map((mod, idx) => {
+          const seedMod = seedMatch.modules[idx] || seedMatch.modules.find((sm) => sm.id === mod.id);
+          if (seedMod && (!mod.videoUrl || mod.videoUrl !== seedMod.videoUrl || !mod.videoPoster)) {
+            coursesUpdated = true;
+            return {
+              ...mod,
+              videoUrl: seedMod.videoUrl || 'https://vjs.zencdn.net/v/oceans.mp4',
+              videoPoster: seedMod.videoPoster || course.thumbnailUrl
+            };
+          }
+          return mod;
+        });
+      }
+      if (seedMatch && (!course.previewVideoUrl || course.previewVideoUrl !== seedMatch.previewVideoUrl)) {
+        coursesUpdated = true;
+        return {
+          ...course,
+          previewVideoUrl: seedMatch.previewVideoUrl || 'https://vjs.zencdn.net/v/oceans.mp4',
+          modules: updatedModules
+        };
+      }
+      return { ...course, modules: updatedModules };
+    });
+    if (coursesUpdated) {
+      setLocal(STORAGE_KEYS.COURSES, this.courses);
+    }
+
     // If Firestore is available, attempt sync or seed in background
     if (isFirebaseReady) {
       this.syncWithFirestore().catch((err) => {
@@ -640,6 +673,54 @@ class DataService {
       departmentStats,
       skillGaps
     };
+  }
+
+  // --- Backend API Integrations ---
+  async checkBackendHealth() {
+    try {
+      const res = await fetch('/api/health');
+      if (res.ok) {
+        return await res.json();
+      }
+      return null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async getAIRecommendation(userId: string, role?: string) {
+    try {
+      const skills = this.userSkills[userId] || [];
+      const res = await fetch('/api/ai/recommend-path', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId, role, currentSkills: skills })
+      });
+      if (res.ok) {
+        const json = await res.json();
+        return json.data;
+      }
+    } catch (err) {
+      console.warn('Backend AI recommendation request error:', err);
+    }
+    return null;
+  }
+
+  async generateAIQuiz(topic: string, difficulty: string, questionCount: number = 3) {
+    try {
+      const res = await fetch('/api/ai/generate-quiz', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ topic, difficulty, questionCount })
+      });
+      if (res.ok) {
+        const json = await res.json();
+        return json.data;
+      }
+    } catch (err) {
+      console.warn('Backend AI quiz generation request error:', err);
+    }
+    return null;
   }
 }
 

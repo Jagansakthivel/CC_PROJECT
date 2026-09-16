@@ -1,38 +1,47 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro", "SF Pro Text", "SF Pro Display", "Helvetica Neue", Inter, system-ui, sans-serif;
-  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "SF Pro", "Helvetica Neue", Inter, system-ui, sans-serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, "Cascadia Code", monospace;
 }
 
 @layer base {
   html {
     color-scheme: dark;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro", "SF Pro Text", "SF Pro Display", "Helvetica Neue", Inter, system-ui, sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
   }
 
+  html.light {
+    color-scheme: light;
+  }
+
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro", "SF Pro Text", "SF Pro Display", "Helvetica Neue", Inter, system-ui, sans-serif;
-    background-color: #090a0d;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #07080b;
     color: #f4f4f5;
     margin: 0;
     padding: 0;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    letter-spacing: -0.012em;
+    letter-spacing: -0.015em;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11", "kern";
   }
 
-  /* macOS Typography Hierarchy & Optical Tracking */
+  html.light body {
+    background-color: #ececee;
+    color: #11141d;
+  }
+
+  /* Premium Editorial Typography Hierarchy */
   h1, h2, h3, h4, h5, h6 {
-    font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "SF Pro", "Helvetica Neue", Inter, system-ui, sans-serif;
-    letter-spacing: -0.028em;
+    font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.035em;
     font-weight: 700;
   }
 
@@ -41,7 +50,7 @@
     letter-spacing: -0.005em;
   }
 
-  /* macOS Fluid Interaction Defaults for all buttons, links & interactive items */
+  /* Smooth Fluid Interaction Defaults */
   button, a, input, select, textarea {
     transition-property: transform, opacity, background-color, border-color, color, box-shadow;
     transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
@@ -54,15 +63,15 @@
   }
 }
 
-/* Specific macOS font classes */
+/* Specific typography classes */
 .font-display {
-  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "SF Pro", "Helvetica Neue", Inter, system-ui, sans-serif;
-  letter-spacing: -0.025em;
+  font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.035em;
 }
 
 .font-sans {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro", "SF Pro Text", "SF Pro Display", "Helvetica Neue", Inter, system-ui, sans-serif;
-  letter-spacing: -0.012em;
+  font-family: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.015em;
 }
 
 .font-mono {
@@ -261,3 +270,228 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.28);
 }
+
+/* ==========================================================================
+   Light Mode Theme Adaptation ("Pixel Rise" Clay Aesthetic - image.png)
+   ========================================================================== */
+
+html.light {
+  /* High-contrast text & warm clay background variables */
+  --bg-clay-canvas: #ececee;
+  --bg-clay-card: #ffffff;
+  --bg-clay-card-muted: #f4f5f7;
+  --border-clay: rgba(0, 0, 0, 0.08);
+  --border-clay-hover: rgba(249, 115, 22, 0.35);
+  --shadow-clay: 0 12px 32px -8px rgba(0, 0, 0, 0.07), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* Light Mode Frosted Glass */
+html.light .frosted-glass {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.06),
+              inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  color: #11141d;
+}
+
+/* Light Mode Frosted Glass Card */
+html.light .frosted-glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.05),
+              0 2px 6px -1px rgba(0, 0, 0, 0.03),
+              inset 0 1px 0 0 rgba(255, 255, 255, 1);
+  color: #11141d;
+}
+
+html.light .frosted-glass-card:hover {
+  background: #ffffff;
+  border-color: rgba(249, 115, 22, 0.35);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.08),
+              0 0 20px -4px rgba(249, 115, 22, 0.15);
+}
+
+/* Light Mode Frosted Navigation Bar - Smooth Clay Pill Style from image.png */
+html.light .frosted-glass-nav {
+  background: rgba(236, 238, 240, 0.88);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.05);
+}
+
+/* Light Mode Frosted Pill */
+html.light .frosted-glass-pill {
+  background: rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.8),
+              0 2px 8px rgba(0, 0, 0, 0.04);
+  color: #11141d;
+}
+
+html.light .frosted-glass-pill:hover {
+  background: rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+/* Light Mode Modal & Sheet */
+html.light .frosted-glass-modal {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(36px) saturate(200%);
+  -webkit-backdrop-filter: blur(36px) saturate(200%);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 32px 72px -16px rgba(0, 0, 0, 0.16),
+              0 0 0 1px rgba(0, 0, 0, 0.04);
+  color: #11141d;
+}
+
+/* Light Mode macOS Card */
+html.light .macos-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.06),
+              inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  color: #11141d;
+}
+
+html.light .macos-card:hover {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.14);
+  box-shadow: 0 20px 48px -10px rgba(0, 0, 0, 0.1),
+              0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+/* Adapting Hardcoded Dark Containers in Light Mode */
+html.light .bg-\[\#07080b\],
+html.light .bg-\[\#090a0d\] {
+  background-color: #ececee !important;
+  color: #11141d !important;
+}
+
+html.light .bg-\[\#0c0f17\],
+html.light .bg-\[\#0c0f17\]\/90,
+html.light .bg-\[\#10121a\],
+html.light .bg-\[\#10121a\]\/95,
+html.light .bg-\[\#121318\],
+html.light .bg-\[\#12141c\],
+html.light .bg-\[\#14151b\] {
+  background-color: #ffffff !important;
+  color: #11141d !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.06), 0 2px 8px -2px rgba(0, 0, 0, 0.04) !important;
+}
+
+html.light .bg-\[\#161720\],
+html.light .bg-\[\#161822\],
+html.light .bg-\[\#181922\],
+html.light .bg-\[\#161824\],
+html.light .bg-\[\#161824\]\/90,
+html.light .bg-\[\#1e2029\],
+html.light .bg-\[\#181a24\],
+html.light .bg-\[\#121318\]\/95 {
+  background-color: #f7f8f9 !important;
+  color: #11141d !important;
+  border-color: rgba(0, 0, 0, 0.07) !important;
+}
+
+/* Light Mode Text Legibility */
+html.light .text-white {
+  color: #0f1117 !important;
+}
+html.light .text-zinc-100 {
+  color: #14171f !important;
+}
+html.light .text-zinc-200 {
+  color: #242934 !important;
+}
+html.light .text-zinc-300 {
+  color: #4b5262 !important;
+}
+html.light .text-zinc-400 {
+  color: #616879 !important;
+}
+html.light .text-zinc-500 {
+  color: #788092 !important;
+}
+
+/* Borders in Light Mode */
+html.light .border-white\/5,
+html.light .border-white\/10,
+html.light .border-white\/15,
+html.light .border-white\/20,
+html.light .border-white\/\[0\.08\] {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Translucent Highlights in Light Mode */
+html.light .bg-white\/\[0\.03\],
+html.light .bg-white\/\[0\.04\],
+html.light .bg-white\/\[0\.05\],
+html.light .bg-white\/5,
+html.light .bg-white\/10 {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+html.light .hover\:bg-white\/10:hover {
+  background-color: rgba(0, 0, 0, 0.07) !important;
+}
+
+/* Contrast Preservation for Buttons and Badges in Light Mode */
+html.light .bg-black,
+html.light button.bg-black {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.light .bg-black .text-white,
+html.light button.bg-black .text-white,
+html.light button.bg-black span,
+html.light .bg-black span,
+html.light .btn-orange-cta .text-white,
+html.light .clay-cta .text-white,
+html.light .bg-black svg,
+html.light button.bg-black svg {
+  color: #ffffff !important;
+}
+
+html.light .btn-orange-cta,
+html.light .clay-cta {
+  background: linear-gradient(to right, #ea580c, #f97316) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(234, 88, 12, 0.35) !important;
+}
+
+html.light button.bg-\[\#c2f866\],
+html.light .bg-\[\#c2f866\] {
+  color: #000000 !important;
+}
+
+/* Category & Difficulty Badge Enhancements in Light Mode */
+html.light .text-sky-300 { color: #0284c7 !important; }
+html.light .text-purple-300 { color: #9333ea !important; }
+html.light .text-amber-300 { color: #b45309 !important; }
+html.light .text-emerald-300 { color: #059669 !important; }
+html.light .text-rose-300 { color: #e11d48 !important; }
+html.light .text-indigo-300 { color: #4f46e5 !important; }
+html.light .text-cyan-300 { color: #0891b2 !important; }
+
+html.light .bg-sky-500\/15 { background-color: rgba(14, 165, 233, 0.12) !important; border-color: rgba(14, 165, 233, 0.3) !important; }
+html.light .bg-purple-500\/15 { background-color: rgba(168, 85, 247, 0.12) !important; border-color: rgba(168, 85, 247, 0.3) !important; }
+html.light .bg-amber-500\/15 { background-color: rgba(245, 158, 11, 0.12) !important; border-color: rgba(245, 158, 11, 0.3) !important; }
+html.light .bg-emerald-500\/15 { background-color: rgba(16, 185, 129, 0.12) !important; border-color: rgba(16, 185, 129, 0.3) !important; }
+html.light .bg-rose-500\/15 { background-color: rgba(244, 63, 94, 0.12) !important; border-color: rgba(244, 63, 94, 0.3) !important; }
+html.light .bg-indigo-500\/15 { background-color: rgba(99, 102, 241, 0.12) !important; border-color: rgba(99, 102, 241, 0.3) !important; }
+

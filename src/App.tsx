@@ -1,6 +1,7 @@
 import React from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { Navbar } from './components/layout/Navbar';
 import { Sidebar } from './components/layout/Sidebar';
 import { Footer } from './components/layout/Footer';
@@ -24,6 +25,7 @@ import { dataService } from './services/dataService';
 
 function AppContent() {
   const { currentUser, currentRole, loading } = useAuth();
+  const { isDark } = useTheme();
 
   // Navigation state
   const [activeTab, setActiveTab] = React.useState<string>('dashboard');
@@ -38,6 +40,7 @@ function AppContent() {
   const [isCreateCourseOpen, setIsCreateCourseOpen] = React.useState(false);
   const [isAssignModalOpen, setIsAssignModalOpen] = React.useState(false);
   const [isNotificationDrawerOpen, setIsNotificationDrawerOpen] = React.useState(false);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = React.useState(false);
 
   // Sync role switch: when role changes, return to dashboard
   React.useEffect(() => {
@@ -89,19 +92,35 @@ function AppContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#090a0d] flex flex-col font-sans antialiased text-zinc-100 relative selection:bg-[#c2f866] selection:text-black overflow-x-hidden">
+    <div className={`min-h-screen ${
+      isDark
+        ? 'bg-[#090a0d] text-zinc-100 selection:bg-[#c2f866] selection:text-black'
+        : 'bg-[#ececee] text-zinc-900 selection:bg-orange-500 selection:text-white'
+    } flex flex-col font-sans antialiased relative overflow-x-hidden transition-colors duration-300`}>
       {/* Ambient Luminous Mesh Background for Frosted Glass Refraction */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-        {/* Top-Left Cyan & Electric Aura */}
-        <div className="absolute -top-32 -left-32 w-[550px] h-[550px] rounded-full bg-cyan-500/10 blur-[140px]" />
-        {/* Top-Right Lime Highlight Aura */}
-        <div className="absolute top-12 -right-24 w-[480px] h-[480px] rounded-full bg-[#c2f866]/10 blur-[130px]" />
-        {/* Center-Left Emerald Glow */}
-        <div className="absolute top-[38%] -left-20 w-[420px] h-[420px] rounded-full bg-emerald-500/8 blur-[150px]" />
-        {/* Center-Right Indigo Diffusion */}
-        <div className="absolute top-[55%] -right-20 w-[500px] h-[500px] rounded-full bg-indigo-600/10 blur-[160px]" />
-        {/* Bottom Ambient Glow */}
-        <div className="absolute bottom-10 left-[25%] w-[600px] h-[350px] rounded-full bg-teal-500/8 blur-[150px]" />
+        {isDark ? (
+          <>
+            {/* Top-Left Cyan & Electric Aura */}
+            <div className="absolute -top-32 -left-32 w-[550px] h-[550px] rounded-full bg-cyan-500/10 blur-[140px]" />
+            {/* Top-Right Lime Highlight Aura */}
+            <div className="absolute top-12 -right-24 w-[480px] h-[480px] rounded-full bg-[#c2f866]/10 blur-[130px]" />
+            {/* Center-Left Emerald Glow */}
+            <div className="absolute top-[38%] -left-20 w-[420px] h-[420px] rounded-full bg-emerald-500/8 blur-[150px]" />
+            {/* Center-Right Indigo Diffusion */}
+            <div className="absolute top-[55%] -right-20 w-[500px] h-[500px] rounded-full bg-indigo-600/10 blur-[160px]" />
+            {/* Bottom Ambient Glow */}
+            <div className="absolute bottom-10 left-[25%] w-[600px] h-[350px] rounded-full bg-teal-500/8 blur-[150px]" />
+          </>
+        ) : (
+          <>
+            {/* Light Clay & Warm Pixel Rise Orange/Amber Radiance from image.png */}
+            <div className="absolute -top-32 -left-32 w-[600px] h-[600px] rounded-full bg-orange-400/[0.08] blur-[150px]" />
+            <div className="absolute top-12 -right-24 w-[500px] h-[500px] rounded-full bg-amber-400/[0.10] blur-[140px]" />
+            <div className="absolute top-[38%] -left-20 w-[450px] h-[450px] rounded-full bg-slate-400/[0.08] blur-[150px]" />
+            <div className="absolute top-[55%] -right-20 w-[500px] h-[500px] rounded-full bg-orange-500/[0.06] blur-[160px]" />
+          </>
+        )}
       </div>
 
       {/* Top Navigation matching Screenshot 1 with Frosted Glass */}
@@ -109,11 +128,32 @@ function AppContent() {
         activeTab={activeTab}
         onOpenAuthModal={() => setIsAuthModalOpen(true)}
         onOpenNotifications={() => setIsNotificationDrawerOpen(true)}
+        onToggleSidebar={() => setIsMobileSidebarOpen(true)}
         onNavigateTab={(tab) => {
           setActiveTab(tab);
           setSelectedCourseForPlayer(null);
         }}
       />
+
+      {/* Mobile / Tablet Drawer Sidebar */}
+      <div className="lg:hidden">
+        <Sidebar
+          activeTab={activeTab}
+          isOpen={isMobileSidebarOpen}
+          onClose={() => setIsMobileSidebarOpen(false)}
+          onSelectTab={(tab) => {
+            setActiveTab(tab);
+            if (tab !== 'player') {
+              setSelectedCourseForPlayer(null);
+            }
+            setIsMobileSidebarOpen(false);
+          }}
+          onOpenCreateCourse={() => {
+            setIsCreateCourseOpen(true);
+            setIsMobileSidebarOpen(false);
+          }}
+        />
+      </div>
 
       {/* Main App Layout */}
       <div className="flex-1 flex max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 gap-6">
@@ -329,8 +369,10 @@ function AppContent() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <AppContent />
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <AppContent />
+      </AuthProvider>
+    </ThemeProvider>
   );
 }

@@ -208,14 +208,17 @@ export const CyberneticOrb: React.FC<CyberneticOrbProps> = ({ className = '' }) 
     orbGroup.add(hudPlane);
 
     // 5. Curved Glowing Neon Green Arcs (Left & Right Thrusters)
+    const arcWrapperGroup = new THREE.Group();
+    orbGroup.add(arcWrapperGroup);
+
     const createCurvedArc = (isLeft: boolean) => {
       const arcGroup = new THREE.Group();
       // Torus section for 3D curved arc
-      const torusGeo = new THREE.TorusGeometry(2.1, 0.055, 16, 64, Math.PI / 3);
+      const torusGeo = new THREE.TorusGeometry(2.12, 0.05, 16, 64, Math.PI / 3);
       const torusMat = new THREE.MeshBasicMaterial({
         color: 0xc2f866,
         transparent: true,
-        opacity: 0.95
+        opacity: 0.92
       });
       const arcMesh = new THREE.Mesh(torusGeo, torusMat);
       if (isLeft) {
@@ -226,13 +229,13 @@ export const CyberneticOrb: React.FC<CyberneticOrbProps> = ({ className = '' }) 
         arcMesh.position.set(0.25, 0, 0);
       }
       arcGroup.add(arcMesh);
-      return arcGroup;
+      return { arcGroup, torusMat };
     };
 
-    const leftArc = createCurvedArc(true);
-    const rightArc = createCurvedArc(false);
-    orbGroup.add(leftArc);
-    orbGroup.add(rightArc);
+    const leftArcData = createCurvedArc(true);
+    const rightArcData = createCurvedArc(false);
+    arcWrapperGroup.add(leftArcData.arcGroup);
+    arcWrapperGroup.add(rightArcData.arcGroup);
 
     // 6. Top Apex Sensor Beacon with pulsating emitter
     const beaconGroup = new THREE.Group();
@@ -304,70 +307,101 @@ export const CyberneticOrb: React.FC<CyberneticOrbProps> = ({ className = '' }) 
     orbit2.rotation.y = -Math.PI * 0.15;
     gimbalRing1Group.add(orbit2);
 
-    // 8. 3D Floating Telemetry HUD Card
+    // 8. 3D Floating Telemetry HUD Card with Frosted Glass look
     const createTelemetryCardTexture = () => {
       const canvas = document.createElement('canvas');
-      canvas.width = 256;
-      canvas.height = 180;
+      canvas.width = 300;
+      canvas.height = 200;
       const ctx = canvas.getContext('2d')!;
 
-      // Background rounded card
-      ctx.fillStyle = 'rgba(9, 13, 18, 0.85)';
-      ctx.strokeStyle = 'rgba(51, 65, 85, 0.8)';
-      ctx.lineWidth = 3;
+      // Background rounded card with frosted gradient & drop shadow
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 8;
+
+      const grad = ctx.createLinearGradient(0, 0, 300, 200);
+      grad.addColorStop(0, 'rgba(30, 41, 59, 0.75)');
+      grad.addColorStop(0.5, 'rgba(15, 23, 42, 0.85)');
+      grad.addColorStop(1, 'rgba(6, 11, 18, 0.92)');
+
+      ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.roundRect(10, 10, 236, 160, 16);
+      ctx.roundRect(14, 14, 272, 172, 16);
       ctx.fill();
+
+      // Reset shadow for crisp borders and text
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+
+      // Top specular highlight border (glass sheen)
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+      ctx.lineWidth = 1.5;
       ctx.stroke();
 
       // Heading "400-835"
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = 'bold 22px monospace';
-      ctx.fillText('400-835', 26, 42);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 20px "Plus Jakarta Sans", monospace';
+      ctx.fillText('400-835', 30, 48);
 
-      // Status lines
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '600 11px monospace';
+      ctx.fillText('TELEMETRY', 200, 46);
+
+      // Micro status lines with rounded ends
       ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 4;
+      ctx.lineWidth = 3.5;
+      ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(26, 60);
-      ctx.lineTo(190, 60);
+      ctx.moveTo(30, 68);
+      ctx.lineTo(210, 68);
       ctx.stroke();
 
-      ctx.strokeStyle = '#475569';
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+      ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.moveTo(26, 80);
-      ctx.lineTo(160, 80);
+      ctx.moveTo(30, 88);
+      ctx.lineTo(175, 88);
       ctx.stroke();
 
       ctx.strokeStyle = '#c2f866';
-      ctx.lineWidth = 4;
+      ctx.lineWidth = 3.5;
       ctx.beginPath();
-      ctx.moveTo(26, 100);
-      ctx.lineTo(210, 100);
+      ctx.moveTo(30, 108);
+      ctx.lineTo(240, 108);
       ctx.stroke();
 
-      // Telemetry Status
-      ctx.fillStyle = '#64748b';
-      ctx.font = '16px monospace';
-      ctx.fillText('SN-059', 26, 132);
+      // Telemetry Status Footer
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 13px monospace';
+      ctx.fillText('CORE: SN-059', 30, 148);
 
-      ctx.fillStyle = '#38bdf8';
-      ctx.font = 'bold 15px monospace';
-      ctx.fillText('SYS.RDY // 100%', 100, 132);
+      // Active status pill
+      ctx.fillStyle = 'rgba(194, 248, 102, 0.16)';
+      ctx.beginPath();
+      ctx.roundRect(150, 130, 110, 26, 6);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(194, 248, 102, 0.4)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = '#c2f866';
+      ctx.font = 'bold 11px monospace';
+      ctx.fillText('ACTIVE // 100%', 160, 147);
 
       return new THREE.CanvasTexture(canvas);
     };
 
-    const teleCardGeo = new THREE.PlaneGeometry(1.2, 0.85);
+    const teleCardGeo = new THREE.PlaneGeometry(1.25, 0.85);
     const teleCardMat = new THREE.MeshBasicMaterial({
       map: createTelemetryCardTexture(),
       transparent: true,
-      opacity: 0.95,
+      opacity: 0.96,
       side: THREE.DoubleSide
     });
     const teleCardMesh = new THREE.Mesh(teleCardGeo, teleCardMat);
-    teleCardMesh.position.set(1.1, -1.0, 2.1);
+    teleCardMesh.position.set(1.1, -0.95, 2.15);
     orbGroup.add(teleCardMesh);
 
     // 9. Floating 3D Star / Cyber-Particle Field
@@ -457,38 +491,43 @@ export const CyberneticOrb: React.FC<CyberneticOrbProps> = ({ className = '' }) 
       animationFrameId = requestAnimationFrame(animate);
       const elapsedTime = clock.getElapsedTime();
 
-      // Smooth damped lerp toward mouse target
-      currentRotationX += (targetRotationX - currentRotationX) * 0.08;
-      currentRotationY += (targetRotationY - currentRotationY) * 0.08;
+      // Smooth damped lerp toward mouse target (buttery smooth spring feel)
+      currentRotationX += (targetRotationX - currentRotationX) * 0.05;
+      currentRotationY += (targetRotationY - currentRotationY) * 0.05;
 
       // Gentle continuous organic 3D float/wobble
-      const idleFloatY = Math.sin(elapsedTime * 1.5) * 0.12;
-      const idleTiltZ = Math.cos(elapsedTime * 1.2) * 0.04;
+      const idleFloatY = Math.sin(elapsedTime * 1.4) * 0.1;
+      const idleTiltZ = Math.cos(elapsedTime * 1.1) * 0.035;
       orbGroup.position.y = idleFloatY;
       orbGroup.rotation.z = idleTiltZ;
 
-      // Apply mouse-driven 3D rotation to orb and HUD elements
-      orbGroup.rotation.x = currentRotationX + Math.sin(elapsedTime * 0.8) * 0.03;
-      orbGroup.rotation.y = currentRotationY + Math.cos(elapsedTime * 0.7) * 0.04;
+      // Apply mouse-driven 3D rotation to orb and HUD elements with gentle easing
+      orbGroup.rotation.x = currentRotationX + Math.sin(elapsedTime * 0.8) * 0.025;
+      orbGroup.rotation.y = currentRotationY + Math.cos(elapsedTime * 0.7) * 0.035;
+
+      // Animate crescent green arcs (continuous rotation drift + pulsing glow)
+      arcWrapperGroup.rotation.z = Math.sin(elapsedTime * 0.9) * 0.12;
+      leftArcData.torusMat.opacity = 0.82 + Math.sin(elapsedTime * 2.2) * 0.16;
+      rightArcData.torusMat.opacity = 0.82 + Math.cos(elapsedTime * 2.2) * 0.16;
 
       // Rotate HUD reticle continuously
-      hudPlane.rotation.z = -elapsedTime * 0.35;
+      hudPlane.rotation.z = -elapsedTime * 0.32;
 
       // Slowly rotate outer gimbal rings in 3D
-      gimbalRing1Group.rotation.z = elapsedTime * 0.12;
-      gimbalRing1Group.rotation.y = elapsedTime * 0.08;
+      gimbalRing1Group.rotation.z = elapsedTime * 0.1;
+      gimbalRing1Group.rotation.y = elapsedTime * 0.07;
 
       // Swirl particles
-      particles.rotation.y = elapsedTime * 0.06;
-      particles.rotation.x = Math.sin(elapsedTime * 0.2) * 0.1;
+      particles.rotation.y = elapsedTime * 0.05;
+      particles.rotation.x = Math.sin(elapsedTime * 0.2) * 0.08;
 
       // Pulsate glowing core and beacon
-      const corePulse = 2.0 + Math.sin(elapsedTime * 4.0) * 0.3;
+      const corePulse = 2.0 + Math.sin(elapsedTime * 3.8) * 0.25;
       coreSprite.scale.set(corePulse, corePulse, 1);
-      cyanCoreLight.intensity = 3.2 + Math.sin(elapsedTime * 4.0) * 0.8;
+      cyanCoreLight.intensity = 3.2 + Math.sin(elapsedTime * 3.8) * 0.7;
 
       // Pulsate neon green beacon aura
-      const beaconPulse = 0.8 + Math.sin(elapsedTime * 6.0) * 0.3;
+      const beaconPulse = 0.8 + Math.sin(elapsedTime * 5.5) * 0.25;
       diodeAura.scale.set(beaconPulse, beaconPulse, 1);
 
       // Handle interactive click pulse wave
@@ -542,9 +581,10 @@ export const CyberneticOrb: React.FC<CyberneticOrbProps> = ({ className = '' }) 
       onMouseUp={() => setIsInteracting(false)}
       onClick={triggerPulse}
     >
-      {/* Outer ambient atmospheric glow */}
-      <div className="absolute w-80 h-80 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none transition-all duration-700 hover:bg-emerald-400/30" />
-      <div className="absolute w-56 h-56 rounded-full bg-cyan-500/25 blur-2xl pointer-events-none" />
+      {/* Layered ambient atmospheric glow: Lime + Cyan + Soft Violet */}
+      <div className="absolute w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(194,248,102,0.16)_0%,transparent_70%)] blur-3xl pointer-events-none transition-all duration-700 hover:scale-105" />
+      <div className="absolute w-72 h-72 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.20)_0%,transparent_65%)] blur-2xl pointer-events-none -translate-y-3" />
+      <div className="absolute w-60 h-60 rounded-full bg-[radial-gradient(circle,rgba(168,85,247,0.14)_0%,transparent_60%)] blur-xl pointer-events-none translate-x-6 translate-y-6" />
 
       {/* 3D WebGL Canvas Container */}
       <div
@@ -553,10 +593,10 @@ export const CyberneticOrb: React.FC<CyberneticOrbProps> = ({ className = '' }) 
         title="Interactive 3D Cybernetic Orb - Drag or hover to tilt"
       />
 
-      {/* Subtle interactive helper hint */}
-      <div className="absolute -bottom-2 z-20 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-[10px] font-mono text-zinc-400 flex items-center gap-1.5 pointer-events-none opacity-70 hover:opacity-100 transition">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#c2f866] animate-pulse" />
-        <span>3D Interactive • Move cursor to tilt &amp; click to scan</span>
+      {/* Subtle interactive helper hint pill */}
+      <div className="absolute -bottom-2 z-20 px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/[0.08] text-[9px] font-mono tracking-wider text-zinc-400/80 flex items-center gap-1.5 pointer-events-none transition-opacity">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#c2f866] animate-pulse shadow-[0_0_6px_#c2f866]" />
+        <span>3D INTERACTIVE • TILT &amp; SCAN</span>
       </div>
     </div>
   );

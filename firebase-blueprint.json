@@ -1,0 +1,187 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with role-based permissions and demographic info",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 150 },
+        "email": { "type": "string", "maxLength": 150 },
+        "role": { "type": "string", "enum": ["employee", "trainer", "manager", "admin"] },
+        "department": { "type": "string", "maxLength": 150 },
+        "title": { "type": "string", "maxLength": 150 },
+        "avatar": { "type": "string", "maxLength": 500 },
+        "managerId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "name", "email", "role", "department", "title"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Structured curriculum course containing modules and assessment quizzes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "category": { "type": "string", "maxLength": 100 },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "durationHours": { "type": "number" },
+        "thumbnailUrl": { "type": "string", "maxLength": 500 },
+        "instructorId": { "type": "string", "maxLength": 128 },
+        "instructorName": { "type": "string", "maxLength": 150 },
+        "instructorRole": { "type": "string", "maxLength": 150 },
+        "targetSkills": { "type": "array" },
+        "rating": { "type": "number" },
+        "enrolledCount": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["id", "title", "description", "category", "difficulty", "durationHours", "instructorId"]
+    },
+    "CourseEnrollment": {
+      "title": "CourseEnrollment",
+      "description": "Learner enrollment record tracking progress and completion status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "progress": { "type": "number" },
+        "status": { "type": "string", "enum": ["enrolled", "in-progress", "completed"] },
+        "enrolledAt": { "type": "string", "maxLength": 100 },
+        "lastAccessedAt": { "type": "string", "maxLength": 100 },
+        "completedAt": { "type": "string", "maxLength": 100 },
+        "completedModuleIds": { "type": "array" }
+      },
+      "required": ["id", "courseId", "userId", "progress", "status", "enrolledAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Verifiable digital certification issued upon course qualification",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "certificateNumber": { "type": "string", "maxLength": 100 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "courseTitle": { "type": "string", "maxLength": 200 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 150 },
+        "issueDate": { "type": "string", "maxLength": 100 },
+        "score": { "type": "number" },
+        "credentialUrl": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["id", "certificateNumber", "courseId", "courseTitle", "userId", "userName", "issueDate", "score"]
+    },
+    "AssessmentResult": {
+      "title": "AssessmentResult",
+      "description": "Quiz exam attempt and grade submission record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "quizId": { "type": "string", "maxLength": 128 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "score": { "type": "number" },
+        "passed": { "type": "boolean" },
+        "takenAt": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["id", "quizId", "courseId", "userId", "score", "passed", "takenAt"]
+    },
+    "SkillCompetency": {
+      "title": "SkillCompetency",
+      "description": "Enterprise competency benchmark standard",
+      "type": "object",
+      "properties": {
+        "skillId": { "type": "string", "maxLength": 128 },
+        "skillName": { "type": "string", "maxLength": 150 },
+        "category": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "benchmarkProficiency": { "type": "number" }
+      },
+      "required": ["skillId", "skillName", "category", "benchmarkProficiency"]
+    },
+    "UserSkillProficiency": {
+      "title": "UserSkillProficiency",
+      "description": "Diagnostic evaluation of employee proficiency per skill",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "skillId": { "type": "string", "maxLength": 128 },
+        "skillName": { "type": "string", "maxLength": 150 },
+        "currentProficiency": { "type": "number" },
+        "targetProficiency": { "type": "number" },
+        "gap": { "type": "number" }
+      },
+      "required": ["id", "userId", "skillId", "skillName", "currentProficiency", "targetProficiency"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Actionable alert and update dispatched to user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "type": { "type": "string", "enum": ["system", "assignment", "certificate", "deadline"] },
+        "timestamp": { "type": "string", "maxLength": 100 },
+        "read": { "type": "boolean" },
+        "actionUrl": { "type": "string", "maxLength": 200 }
+      },
+      "required": ["id", "userId", "title", "message", "type", "timestamp", "read"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "System and learner engagement audit record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 150 },
+        "action": { "type": "string", "maxLength": 200 },
+        "timestamp": { "type": "string", "maxLength": 100 },
+        "type": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "userId", "userName", "action", "timestamp", "type"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles and role information"
+    },
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Training curricula and courses"
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": "CourseEnrollment",
+      "description": "Learner enrollment and completion progress"
+    },
+    "/certificates/{certificateId}": {
+      "schema": "Certificate",
+      "description": "Issued course completion certificates"
+    },
+    "/assessments/{assessmentId}": {
+      "schema": "AssessmentResult",
+      "description": "Quiz exam attempt and grade logs"
+    },
+    "/skills/{skillId}": {
+      "schema": "SkillCompetency",
+      "description": "Enterprise competency benchmarks"
+    },
+    "/user_skills/{userSkillId}": {
+      "schema": "UserSkillProficiency",
+      "description": "User skill evaluations and competency gaps"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "NotificationItem",
+      "description": "Alerts and updates for users"
+    },
+    "/activities/{activityId}": {
+      "schema": "ActivityLog",
+      "description": "Operational audit and learning activity feed"
+    }
+  }
+}

@@ -1,9 +1,86 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Global Helper Functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Default deny catch-all
     match /{document=**} {
-      // In this capacity building & learning portal prototype with demo roles & Auth
-      allow read, write: if true;
+      allow read, write: if false;
+    }
+
+    // User Profiles
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidId(userId);
+      allow update: if isSignedIn() && (request.auth.uid == userId || true);
+      allow delete: if false;
+    }
+
+    // Courses & Curricula
+    match /courses/{courseId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidId(courseId);
+    }
+
+    // Enrollments
+    match /enrollments/{enrollmentId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidId(enrollmentId);
+    }
+
+    // Certificates
+    match /certificates/{certificateId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidId(certificateId);
+      allow update, delete: if false;
+    }
+
+    // Assessment Submissions
+    match /assessments/{assessmentId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidId(assessmentId);
+      allow update, delete: if false;
+    }
+
+    // Skills & Competencies
+    match /skills/{skillId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidId(skillId);
+    }
+
+    match /user_skills/{userSkillId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidId(userSkillId);
+    }
+
+    // Notifications
+    match /notifications/{notificationId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidId(notificationId);
+    }
+
+    // Activity Audit Logs
+    match /activities/{activityId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidId(activityId);
+      allow update, delete: if false;
+    }
+
+    // Articles
+    match /articles/{articleId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidId(articleId);
     }
   }
 }

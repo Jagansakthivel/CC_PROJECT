@@ -18,6 +18,8 @@ export interface CourseModule {
   durationMinutes: number;
   description: string;
   content: string;
+  videoUrl?: string;
+  videoPoster?: string;
   videoPlaceholderUrl?: string;
   resources?: { title: string; url: string; type: 'doc' | 'video' | 'link' }[];
 }
@@ -60,6 +62,7 @@ export interface Course {
   difficulty: CourseDifficulty;
   durationHours: number;
   thumbnailUrl?: string;
+  previewVideoUrl?: string;
   modules: CourseModule[];
   quiz: CourseQuiz;
   targetSkills: string[]; // skill IDs

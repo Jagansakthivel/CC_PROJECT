@@ -140,6 +140,7 @@ export const SEED_COURSES: Course[] = [
     difficulty: 'Advanced',
     durationHours: 6,
     thumbnailUrl: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&auto=format&fit=crop&q=80',
+    previewVideoUrl: 'https://vjs.zencdn.net/v/oceans.mp4',
     featured: true,
     rating: 4.9,
     enrolledCount: 142,
@@ -150,6 +151,8 @@ export const SEED_COURSES: Course[] = [
         id: 'mod-c1-1',
         title: 'Global Ingress & Distributed Traffic Routing',
         durationMinutes: 45,
+        videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4',
+        videoPoster: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&auto=format&fit=crop&q=80',
         description: 'Understand latency-based DNS routing, Anycast IP distribution, and edge SSL termination.',
         content: `### Global Ingress & Distributed Traffic Routing
 
@@ -173,9 +176,11 @@ Client Inbound ──> Anycast Edge ──> Regional Envoy Gateway ──> Micro
         id: 'mod-c1-2',
         title: 'VPC Interconnects & Zero-Trust Subnets',
         durationMinutes: 50,
+        videoUrl: 'https://media.w3.org/2010/05/video/movie_300.mp4',
+        videoPoster: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&auto=format&fit=crop&q=80',
         description: 'Design non-overlapping CIDR blocks, private service connects, and transit gateway topologies.',
         content: `### VPC Interconnects & Zero-Trust Subnets
-
+ 
 In an enterprise cloud setup, flat networks where any service can ping any other are a critical security liability.
 
 #### Key Patterns
@@ -187,6 +192,8 @@ In an enterprise cloud setup, flat networks where any service can ping any other
         id: 'mod-c1-3',
         title: 'Disaster Recovery (RTO & RPO Optimization)',
         durationMinutes: 40,
+        videoUrl: 'https://media.w3.org/2010/05/sintel/trailer.mp4',
+        videoPoster: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&auto=format&fit=crop&q=80',
         description: 'Implement automated failover workflows to maintain RTO < 15 minutes and RPO < 1 minute.',
         content: `### Disaster Recovery Patterns
 
@@ -257,6 +264,7 @@ Continuous chaos testing (e.g. Chaos Monkey) is mandatory to ensure automatic DN
     difficulty: 'Intermediate',
     durationHours: 5,
     thumbnailUrl: 'https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?w=800&auto=format&fit=crop&q=80',
+    previewVideoUrl: 'https://media.w3.org/2010/05/sintel/trailer.mp4',
     featured: true,
     rating: 4.8,
     enrolledCount: 198,
@@ -267,6 +275,8 @@ Continuous chaos testing (e.g. Chaos Monkey) is mandatory to ensure automatic DN
         id: 'mod-c2-1',
         title: 'Kubernetes Core Architecture & Scheduling Controls',
         durationMinutes: 40,
+        videoUrl: 'https://media.w3.org/2010/05/sintel/trailer.mp4',
+        videoPoster: 'https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?w=800&auto=format&fit=crop&q=80',
         description: 'Control-plane mechanics, kube-scheduler affinity rules, taints, tolerations, and resource limits.',
         content: `### Kubernetes Scheduling & Production Controls
 
@@ -290,6 +300,8 @@ topologySpreadConstraints:
         id: 'mod-c2-2',
         title: 'GitOps Continuous Delivery with ArgoCD',
         durationMinutes: 50,
+        videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4',
+        videoPoster: 'https://images.unsplash.com/photo-1618401471353-b98aedd04e11?w=800&auto=format&fit=crop&q=80',
         description: 'Eliminate manual kubectl commands with declarative repository-as-truth deployments.',
         content: `### GitOps & Declarative Delivery
 
@@ -347,6 +359,7 @@ GitOps mandates that Git is the sole source of truth for the desired system stat
     difficulty: 'Intermediate',
     durationHours: 7,
     thumbnailUrl: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&auto=format&fit=crop&q=80',
+    previewVideoUrl: 'https://media.w3.org/2010/05/bunny/trailer.mp4',
     featured: true,
     rating: 4.95,
     enrolledCount: 265,
@@ -357,6 +370,8 @@ GitOps mandates that Git is the sole source of truth for the desired system stat
         id: 'mod-c3-1',
         title: 'Vector Embeddings, Chunking Strategies & Hybrid Search',
         durationMinutes: 45,
+        videoUrl: 'https://media.w3.org/2010/05/bunny/trailer.mp4',
+        videoPoster: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&auto=format&fit=crop&q=80',
         description: 'Document ingestion pipelines, semantic chunking, and combining BM25 keyword matching with dense vector similarity.',
         content: `### Enterprise Document Chunking & Ingestion
 
@@ -371,6 +386,8 @@ Naively splitting documents every 500 characters breaks table semantics, markdow
         id: 'mod-c3-2',
         title: 'Hallucination Mitigation & Output Guardrails',
         durationMinutes: 50,
+        videoUrl: 'https://media.w3.org/2010/05/video/movie_300.mp4',
+        videoPoster: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&auto=format&fit=crop&q=80',
         description: 'Evaluate groundedness, citation verification, and automated prompt injection defense.',
         content: `### Guardrails & Evaluation Metrics
 
@@ -430,6 +447,7 @@ Always implement automated system checks to strip PII and block jailbreak attemp
     difficulty: 'Intermediate',
     durationHours: 4,
     thumbnailUrl: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&auto=format&fit=crop&q=80',
+    previewVideoUrl: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
     rating: 4.88,
     enrolledCount: 110,
     createdAt: '2024-02-25',
@@ -439,6 +457,8 @@ Always implement automated system checks to strip PII and block jailbreak attemp
         id: 'mod-c4-1',
         title: 'Mutual TLS (mTLS) & Service Mesh Identity',
         durationMinutes: 45,
+        videoUrl: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+        videoPoster: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&auto=format&fit=crop&q=80',
         description: 'SPIFFE/SPIRE identity standards, short-lived X.509 certs, and microservice cryptographic handshakes.',
         content: `### Mutual TLS (mTLS) in Microservices
 
@@ -484,6 +504,7 @@ Standard TLS only validates the server identity to the client. Zero-Trust requir
     difficulty: 'Beginner',
     durationHours: 3.5,
     thumbnailUrl: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&auto=format&fit=crop&q=80',
+    previewVideoUrl: 'https://vjs.zencdn.net/v/oceans.mp4',
     rating: 4.75,
     enrolledCount: 165,
     createdAt: '2024-01-20',
@@ -493,6 +514,8 @@ Standard TLS only validates the server identity to the client. Zero-Trust requir
         id: 'mod-c5-1',
         title: 'The 4 Key DORA Metrics for Engineering Excellence',
         durationMinutes: 35,
+        videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4',
+        videoPoster: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&auto=format&fit=crop&q=80',
         description: 'Deployment Frequency, Lead Time for Changes, Time to Restore Service, and Change Failure Rate.',
         content: `### Measuring Velocity with DORA Metrics
 
@@ -538,6 +561,7 @@ Instead of tracking meaningless vanity metrics like "lines of code" or raw story
     difficulty: 'Advanced',
     durationHours: 6,
     thumbnailUrl: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&auto=format&fit=crop&q=80',
+    previewVideoUrl: 'https://media.w3.org/2010/05/video/movie_300.mp4',
     rating: 4.82,
     enrolledCount: 88,
     createdAt: '2024-03-10',
@@ -547,6 +571,8 @@ Instead of tracking meaningless vanity metrics like "lines of code" or raw story
         id: 'mod-c6-1',
         title: 'Kafka Partitioning & Parallelism Mechanics',
         durationMinutes: 45,
+        videoUrl: 'https://media.w3.org/2010/05/video/movie_300.mp4',
+        videoPoster: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&auto=format&fit=crop&q=80',
         description: 'Understanding partition key hashing, rebalancing protocols, and consumer group scaling.',
         content: `### Kafka Partitions & Scale
 
@@ -590,6 +616,7 @@ A Kafka topic is divided into partitions, which are the fundamental unit of para
     difficulty: 'Intermediate',
     durationHours: 4.5,
     thumbnailUrl: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&auto=format&fit=crop&q=80',
+    previewVideoUrl: 'https://media.w3.org/2010/05/sintel/trailer.mp4',
     rating: 4.91,
     enrolledCount: 220,
     createdAt: '2024-02-18',
@@ -599,6 +626,8 @@ A Kafka topic is divided into partitions, which are the fundamental unit of para
         id: 'mod-c7-1',
         title: 'React Server Components & Zero-Bundle Architecture',
         durationMinutes: 40,
+        videoUrl: 'https://media.w3.org/2010/05/sintel/trailer.mp4',
+        videoPoster: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&auto=format&fit=crop&q=80',
         description: 'Execute database queries on the server without shipping dependencies to the client browser.',
         content: `### React Server Components (RSC)
 
@@ -644,6 +673,7 @@ Server Components allow developers to build modern applications that span both s
     difficulty: 'Intermediate',
     durationHours: 3,
     thumbnailUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80',
+    previewVideoUrl: 'https://media.w3.org/2010/05/bunny/trailer.mp4',
     rating: 4.7,
     enrolledCount: 95,
     createdAt: '2024-03-05',
@@ -653,6 +683,8 @@ Server Components allow developers to build modern applications that span both s
         id: 'mod-c8-1',
         title: 'Cost Allocation Tagging & Waste Identification',
         durationMinutes: 30,
+        videoUrl: 'https://media.w3.org/2010/05/bunny/trailer.mp4',
+        videoPoster: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80',
         description: 'Audit idle persistent volumes, unattached static IPs, and unutilized reserved capacity.',
         content: `### Cloud FinOps Framework
 
