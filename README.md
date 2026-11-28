@@ -1,12 +1,18 @@
-# CAPACITY CONNECT
+# Capacity Connect / LearnMe
 
-### Digital Capacity Building and Learning Management Portal
+**From potential to proficiency.**
 
-CAPACITY CONNECT is a centralized web platform designed to support organizational training, competency development, skill-gap identification, and knowledge sharing.
+[Open the project demo](https://cc-project-lyart.vercel.app/) · [Portfolio](https://jagansakthivel.github.io/#work)
 
-The platform brings learning resources, employee development, assessments, and progress tracking into a single system.
+A team hackathon project exploring how organizations can connect competency gaps to practical learning pathways.
 
----
+<img src="https://raw.githubusercontent.com/Jagansakthivel/jagansakthivel.github.io/main/public/projects/capacity-profile.png" alt="Competency profile and skill-gap analysis dashboard" width="760">
+
+## Product views
+
+<img src="https://raw.githubusercontent.com/Jagansakthivel/jagansakthivel.github.io/main/public/projects/learnme-home.png" alt="LearnMe learning portal home screen" width="760">
+
+The central workflow connects competency assessment, course recommendations, learning progress and assessments. The current Express server includes seeded in-memory state; Firebase and Gemini are also part of the project stack. This is an educational demonstration, not a production workforce system.
 
 ## Features
 
@@ -92,10 +98,10 @@ The platform brings learning resources, employee development, assessments, and p
 | Frontend        | React, TypeScript        |
 | Styling         | Tailwind CSS             |
 | Backend         | Node.js                  |
-| Database        | Firebase Firestore       |
+| Database        | Firebase SDK; seeded in-memory API state |
 | Authentication  | Firebase Authentication  |
 | AI              | Google Gemini            |
-| Deployment      | Google Cloud / Cloud Run |
+| Demo            | Vercel |
 | Version Control | Git                      |
 
 ---
@@ -137,8 +143,8 @@ capacity-connect/
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/capacity-connect.git
-cd capacity-connect
+git clone https://github.com/Jagansakthivel/CC_PROJECT.git
+cd CC_PROJECT
 ```
 
 Install dependencies:
