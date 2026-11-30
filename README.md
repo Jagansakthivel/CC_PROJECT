@@ -6,11 +6,11 @@
 
 A team hackathon project exploring how organizations can connect competency gaps to practical learning pathways.
 
-<img src="https://raw.githubusercontent.com/Jagansakthivel/jagansakthivel.github.io/main/public/projects/capacity-profile.png" alt="Competency profile and skill-gap analysis dashboard" width="760">
+<img src="docs/screenshots/capacity-profile.png" alt="Competency profile and skill-gap analysis dashboard" width="760">
 
 ## Product views
 
-<img src="https://raw.githubusercontent.com/Jagansakthivel/jagansakthivel.github.io/main/public/projects/learnme-home.png" alt="LearnMe learning portal home screen" width="760">
+<img src="docs/screenshots/learnme-home.png" alt="LearnMe learning portal home screen" width="760">
 
 The central workflow connects competency assessment, course recommendations, learning progress and assessments. The current Express server includes seeded in-memory state; Firebase and Gemini are also part of the project stack. This is an educational demonstration, not a production workforce system.
 
